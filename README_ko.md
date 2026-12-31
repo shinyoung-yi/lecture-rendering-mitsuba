@@ -31,7 +31,7 @@ Please do not upload your solution to online publicly.
 1. Radiometry: `./slides/01. radiometry and light transport.pdf`, `./hw1_radiometry.ipynb`
    * HW1에서 장면을 구성하는 값에 참조하기 위해 Mitsuba 3의 API를 사용하지만, 각 문제의 스켈레톤 코드에 이미 사용법을 제공하였기에 1단원에서는 `./tutorial*.ipynb` 튜토리얼을 학습하지 않아도 무방
 2. Probability: `./slides/02. probability and statistical inference.pdf`, `./hw2_probability.ipynb`
-3. Path Tracing: `./slides/TBA`, `./tutorial*.ipynb`, `./hw3_pathtracing.ipynb`, `./hw4_pathtracing.ipynb`
+3. Path Tracing: `./slides/03. Path tracing.pdf`, `./tutorial*.ipynb`, `./hw3_directillumination.ipynb`, `./hw4_pathtracing.ipynb`
    * HW3, HW4는 `./tutorial*.ipynb` 튜토리얼을 읽은 후 시작하는 것이 필요
 
 
@@ -46,10 +46,11 @@ Please do not upload your solution to online publicly.
 
 ## 의존성
 
-본 자료에 포함된 코드들을 실행시키기 위해서는 아래와 같은 파이썬(3.11) 패키지가 필요하다.
+본 자료에 포함된 코드들을 실행시키기 위해서는 아래와 같은 파이썬(3.13) 패키지가 필요하다.
 
 * NumPy
 * Matplotlib
+* SciPy
 * mitsuba 3
   * Dr. Jit
 
@@ -57,14 +58,16 @@ Please do not upload your solution to online publicly.
 터미널에 다음 명령을 입력하여 한번에 설치할 수 있다.
 
 ```cmd
-pip install numpy==1.26 matplotlib ipykernel ipywidgets PyQt5 mitsuba==3.6.0
+pip install numpy matplotlib scipy ipykernel ipywidgets mitsuba==3.10.0
 ```
 
 처음에 나열된 의존성 중 Dr. Jit `pip install mitsuba`을 실행할 때 자동으로 설치된다.
 
 
 
-To use vectorized variants for fast rendering in python, install `NVidia driver >= 495.89` (Windows / Linux) or `LLVM >= 11.1` (Mac OS)
+To use vectorized variants for fast rendering in python, install `NVidia driver >= 495.89` (Windows / Linux) or `LLVM >= 11.1` (Mac OS, or Windows / Linux without an NVidia GPU)
+
+In Windows, you may install llvm by `winget install LLVM.LLVM`. If Mitsuba cannot find `LLVM-C.dll`, restart your terminal or VSCode so that the updated `PATH` takes effect, or set the environment variable `DRJIT_LIBLLVM_PATH` to the path of `LLVM-C.dll` (e.g., `C:\Program Files\LLVM\bin\LLVM-C.dll`)
 
 In Mac OS, you may install llvm just by
 

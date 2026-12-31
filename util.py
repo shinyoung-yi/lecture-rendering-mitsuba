@@ -358,7 +358,8 @@ def scale_scene_dict(scene_dict: dict, factor: float) -> dict:
 
 def text_at(scene: mi.Scene, point: Union[mi.Point3f, ArrayLike],
             text: str, ha: str="center", va: str="top"):
-    pixpos = np.squeeze(world2img(scene, point).numpy())
+    # Cast from uint32 to signed int, since NumPy 2 raises an error when adding negative offsets to unsigned ints
+    pixpos = np.squeeze(world2img(scene, point).numpy()).astype(np.int64)
     xoffset = 0
     yoffset = 10 if va == "top" else -10
     kargs = dict(size=10, ha=ha, va=va, bbox=dict(ec = (0.,0.,0.,0.),

@@ -33,7 +33,7 @@ You can understand ray tracing algorithms very quickly by studying the following
 1. Radiometry: `./slides/01. radiometry and light transport.pdf`, `./hw1_radiometry.ipynb`
    * HW1 uses Mitsuba 3's API to use values which the scene consists of, but you don't need to study the `./tutorial*.ipynb` tutorial in this step because I have already provided the usage in the skeleton code for each problem.
 2. Probability: `./slides/02. probability and statistical inference.pdf`, `./hw2_probability.ipynb`
-3. Path Tracing: `./slides/TBA`, `./tutorial*.ipynb`, `./hw3_pathtracing.ipynb`, `./hw4_pathtracing.ipynb`
+3. Path Tracing: `./slides/03. Path tracing.pdf`, `./tutorial*.ipynb`, `./hw3_directillumination.ipynb`, `./hw4_pathtracing.ipynb`
    * HW3, HW4 need to be started after reading the tutorial in `./tutorial*.ipynb`.
 
 
@@ -46,7 +46,7 @@ TBA below
 
 ## Dependencies
 
-Python (tested on 3.11) modules
+Python (tested on 3.13) modules
 
 * NumPy
 * Matplotlib
@@ -58,14 +58,16 @@ Python (tested on 3.11) modules
 You can install all the dependencies by simply typing in your terminal:
 
 ````cmd
-pip install numpy==1.26 matplotlib scipy ipykernel ipywidgets PyQt5 mitsuba==3.6.0
+pip install numpy matplotlib scipy ipykernel ipywidgets mitsuba==3.10.0
 ````
 
 Note that `pip install mitsuba` automatically installs Dr. Jit
 
 
 
-To use vectorized variants for fast rendering in python, install `NVidia driver >= 495.89` (Windows / Linux) or `LLVM >= 11.1` (Mac OS)
+To use vectorized variants for fast rendering in python, install `NVidia driver >= 495.89` (Windows / Linux) or `LLVM >= 11.1` (Mac OS, or Windows / Linux without an NVidia GPU)
+
+In Windows, you may install llvm by `winget install LLVM.LLVM`. If Mitsuba cannot find `LLVM-C.dll`, restart your terminal or VSCode so that the updated `PATH` takes effect, or set the environment variable `DRJIT_LIBLLVM_PATH` to the path of `LLVM-C.dll` (e.g., `C:\Program Files\LLVM\bin\LLVM-C.dll`)
 
 In Mac OS, you may install llvm just by
 

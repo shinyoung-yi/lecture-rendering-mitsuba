@@ -1,4 +1,4 @@
-# Homework 1: Probelm 1. (e) Jacobian determinant of Rusinkiewicz coordinates
+# Homework 1: Problem 1. (e) Jacobian determinant of Rusinkiewicz coordinates
 
 $$
 \def\homega{\hat\omega}
@@ -20,10 +20,10 @@ $$
 
 ## Basic Differential Geometry
 
-$\phi:U\subset\R^n \to M\subset \R^m$
+$\phi:U\subset\mathbb R^n \to M\subset \mathbb R^m$
 $$
-\int_{V}{ f\left(x,y\right) \rmd M\left(x\right) }
-= \int_{f^{-1}\left(V\right)}{f\left(\bfu\right)J\left(\bfu\right)\rmd^n \bfu}
+\int_{V}{ f\left(x\right) \rmd M\left(x\right) }
+= \int_{\phi^{-1}\left(V\right)}{f\left(\phi\left(\bfu\right)\right)J\left(\bfu\right)\rmd^n \bfu}
 , \\
 \text{ where }
 J\left(\bfu\right) = \left|\frac{
@@ -32,18 +32,17 @@ J\left(\bfu\right) = \left|\frac{
 	\rmd^n \bfu
 }\right|
 = \sqrt{\det \bfJ_\phi^T\bfJ_\phi}
-\text{ and }
 $$
 
 
 
 
-A parameterized product manifold of surfaces: $\phi:U\subset\R^4 \to M\times N\subset\R^3\times\R^3$.
+A parameterized product manifold of surfaces: $\phi:U\subset\mathbb R^4 \to M\times N\subset\mathbb R^3\times\mathbb R^3$.
 
 Differential measure:
 $$
 \int_{V}{ f\left(x,y\right) \rmd M\left(x\right)\rmd N\left(y\right) }
-= \int_{f^{-1}\left(V\right)}{f\left(\bfu\right)J\left(\bfu\right)\rmd^4 \bfu}
+= \int_{\phi^{-1}\left(V\right)}{f\left(\phi\left(\bfu\right)\right)J\left(\bfu\right)\rmd^4 \bfu}
 ,\text{ where }
 J\left(\bfu\right) = \left|\frac{
 	\rmd M\rmd N
@@ -65,18 +64,18 @@ $$
 
 ## Intermediate condition
 
-$M^n,N^n \subset \R^{n+1}$
+$M^n,N^n \subset \mathbb R^{n+1}$
 
 For any $R \in G$, $R\left(M\right)=M$ and $R\left(N\right)=N$, where $G\subset GL\left(n+1\right)$ is a 1-dim. matrix group.
 
-Partial coordinates $\bfu_{1:2n-1}:M\times N\to \R^{2n-1}$, where $\bfu\left(x,y\right)=\bfu\left(x',y'\right)$ then $\left(x',y'\right)=R\left(x,y\right)$ for some $R\in G$.
+Partial coordinates $\bfu_{1:2n-1}:M\times N\to \mathbb R^{2n-1}$, where $\bfu\left(x,y\right)=\bfu\left(x',y'\right)$ then $\left(x',y'\right)=R\left(x,y\right)$ for some $R\in G$.
 
 #### **Proposition.** Suppose that there are two (total) coordinate systems $\bfu$ and $\bfu'$ which extending the partial coordinates $\bfu_{1:3}$. Then the Jacobians of the induced parameterizations satisfies $R\bfJ_{\bfu^{-1}}=\bfJ_{\bfu'^{-1}}$ for some $R\in G$.
 
 > By supposition:
 > $$
-> \bfu:M\times N \to U \subset \R^{2n}, \\
-> \bfu':M\times N \to U' \subset \R^{2n}.
+> \bfu:M\times N \to U \subset \mathbb R^{2n}, \\
+> \bfu':M\times N \to U' \subset \mathbb R^{2n}.
 > $$
 > By the property of the partial coordinates:
 > $$
@@ -117,11 +116,11 @@ $$
 > 	\sin\theta_h\cos\phi_h\cos\theta_d\pm\cos\theta_h\cos\phi_h\sin\theta_d\cos\phi_d \mp \sin\phi_h\sin\theta_d\sin\phi_d
 > } \\
 > 
-> \mathrm{numer}^2+\mathrm{denom}^2 = \sin^2\theta_h\cos^2\theta_d+\cos^2\theta_h\sin^2\theta_d\cos^2\phi_d+\sin^2\theta_d\sin^2\phi_d \pm 4\sin\cos\theta_h\sin\cos\theta_d\cos\phi_d \\
-> = \sin^2\theta_h\left(\cos^2\theta_d -\sin^2\theta_d\cos^2\phi_d\right)+\sin^2\theta_d \pm 4\sin\cos\theta_h\sin\cos\theta_d\cos\phi_d \eqqcolon r_{i|o}^2 \\
+> \mathrm{numer}^2+\mathrm{denom}^2 = \sin^2\theta_h\cos^2\theta_d+\cos^2\theta_h\sin^2\theta_d\cos^2\phi_d+\sin^2\theta_d\sin^2\phi_d \pm 2\sin\theta_h\cos\theta_h\sin\theta_d\cos\theta_d\cos\phi_d \\
+> = \sin^2\theta_h\left(\cos^2\theta_d -\sin^2\theta_d\cos^2\phi_d\right)+\sin^2\theta_d \pm 2\sin\theta_h\cos\theta_h\sin\theta_d\cos\theta_d\cos\phi_d \eqqcolon r_{i|o}^2 \\
 > 
 > r_ir_o = \sqrt{
-> 	\left[\sin^2\theta_h\left(\cos^2\theta_d-\sin^2\theta_d\cos^2\phi_d\right)+\sin^2\theta_d\right]^2 - 16\sin^2\cos^2\theta_h \sin^2\cos^2\theta_d\cos^2\phi_d
+> 	\left[\sin^2\theta_h\left(\cos^2\theta_d-\sin^2\theta_d\cos^2\phi_d\right)+\sin^2\theta_d\right]^2 - 4\sin^2\theta_h\cos^2\theta_h\sin^2\theta_d\cos^2\theta_d\cos^2\phi_d
 > }\\
 > 
 > \sin\left(\phi_i-\phi_o\right) = \sin\phi_i\cos\phi_o-\cos\phi_i\sin\phi_o = \frac{1}{r_ir_o}\left[
